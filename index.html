@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sector 09 // Abyssal Sonar Megastructure</title>
+  <title>SUBLEVEL // Infinite Stairwell</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #010407;
-      color: #b8c7d4;
+      background: #020203;
+      color: #c7c3b8;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       overflow: hidden;
       user-select: none;
@@ -16,7 +16,7 @@
     #overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(4, 12, 18, 0.86), rgba(1, 3, 5, 0.97));
+      background: radial-gradient(circle at center, rgba(16, 14, 10, 0.86), rgba(3, 3, 4, 0.98));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -27,16 +27,16 @@
       padding: 24px;
     }
     h1 {
-      font-size: 1.45rem;
-      letter-spacing: 0.24em;
-      color: #dce8f2;
+      font-size: 1.5rem;
+      letter-spacing: 0.25em;
+      color: #e6c64c;
       text-transform: uppercase;
     }
     p {
-      max-width: 520px;
-      font-size: 0.84rem;
+      max-width: 480px;
+      font-size: 0.85rem;
       line-height: 1.65;
-      color: #7c91a3;
+      color: #8b887e;
     }
     .controls-row {
       display: flex;
@@ -45,9 +45,9 @@
       margin-top: 4px;
     }
     select, button {
-      background: #0a1620;
-      color: #cfe0ee;
-      border: 1px solid #233c4f;
+      background: #141310;
+      color: #e2d8b4;
+      border: 1px solid #443c24;
       padding: 10px 16px;
       font-family: inherit;
       font-size: 0.84rem;
@@ -55,8 +55,8 @@
       cursor: pointer;
     }
     button:hover, select:hover {
-      border-color: #3d7a9e;
-      background: #102333;
+      border-color: #d4af37;
+      background: #1f1d16;
     }
     #hud {
       position: fixed;
@@ -71,45 +71,24 @@
       left: 50%;
       width: 4px;
       height: 4px;
-      background: rgba(180, 220, 255, 0.5);
+      background: rgba(230, 210, 140, 0.45);
       border-radius: 50%;
       transform: translate(-50%, -50%);
-    }
-    #prompt {
-      position: absolute;
-      top: 55%;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(4, 14, 22, 0.82);
-      border: 1px solid rgba(56, 200, 240, 0.45);
-      color: #b7ecff;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      display: none;
     }
     #status {
       position: absolute;
       bottom: 18px;
       left: 20px;
       font-size: 0.75rem;
-      color: rgba(155, 190, 215, 0.78);
-      line-height: 1.5;
+      color: rgba(190, 182, 155, 0.65);
+      letter-spacing: 0.08em;
     }
-    #sector-readout {
-      position: absolute;
-      top: 18px;
-      left: 20px;
-      font-size: 0.75rem;
-      color: rgba(140, 210, 235, 0.78);
-      letter-spacing: 0.12em;
-    }
-    #depth-warn {
+    #depth-readout {
       position: absolute;
       top: 18px;
       right: 20px;
       font-size: 0.75rem;
-      color: rgba(255, 90, 70, 0.82);
+      color: rgba(220, 185, 65, 0.72);
       letter-spacing: 0.12em;
     }
   </style>
@@ -124,31 +103,27 @@
 </head>
 <body>
   <div id="overlay">
-    <h1>Sector 09 // Abyssal Research Bunker</h1>
+    <h1>Sublevel // The Stairwell</h1>
     <p>
-      Depth: 4,280m. Explore the airlock, hydro-acoustic labs, cryo vault, and submerged cistern.<br />
-      WASD Move &bull; SHIFT Sprint &bull; F Flashlight &bull; E Interact &bull; Q Sonar Ping &bull; ESC Menu
+      The access door behind you is sealed. Descend.<br />
+      WASD Move &bull; SHIFT Sprint &bull; F Flashlight &bull; ESC Settings
     </p>
     <div class="controls-row">
       <label for="quality">QUALITY:</label>
       <select id="quality">
-        <option value="ultra">ULTRA (High Res + Bloom + Shadows)</option>
+        <option value="ultra">ULTRA (Full Res + Shadows + Bloom)</option>
         <option value="high" selected>HIGH (Balanced)</option>
         <option value="medium">MEDIUM (No Bloom)</option>
         <option value="low">LOW (Chromebook Performance)</option>
       </select>
     </div>
-    <button id="start-btn">ENTER FACILITY</button>
+    <button id="start-btn">DESCEND</button>
   </div>
 
   <div id="hud">
     <div id="crosshair"></div>
-    <div id="prompt"></div>
-    <div id="sector-readout">SECTOR: ENTRY AIRLOCK</div>
-    <div id="depth-warn">EXT. PRESSURE: 43.2 MPa // HULL STRAIN DETECTED</div>
-    <div id="status">
-      [WASD] MOVE &nbsp; [E] INTERACT &nbsp; [Q] SONAR PING &nbsp; [F] LIGHT: <span id="light-state">ON</span>
-    </div>
+    <div id="depth-readout">SIGNAL: LOST // READING STENCILS</div>
+    <div id="status">[WASD] MOVE &nbsp; [SHIFT] SPRINT &nbsp; [F] LIGHT: <span id="light-state">ON</span></div>
   </div>
 
   <script type="module" src="./game.js"></script>
